@@ -1,0 +1,1730 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca Escuela Sagrada Familia - Casilda</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+
+    <style>
+:root {
+    --color-azul: #163B61;
+    --color-rojo: #A33630;
+    --color-amarillo: #DAA944;
+    --color-blanco: #FCFAF8;
+    --font-primary: 'Poppins', sans-serif;
+    --font-secondary: 'Open Sans', sans-serif;
+}
+
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+}
+
+html { 
+    scroll-behavior: smooth; 
+}
+
+body {
+    font-family: var(--font-secondary);
+    background: linear-gradient(135deg, var(--color-blanco) 0%, #f0f4f8 100%);
+    color: var(--color-azul);
+    min-height: 100vh;
+    font-size: 14px;
+}
+
+.header {
+    background: linear-gradient(135deg, var(--color-azul) 0%, #1e4a73 100%);
+    color: var(--color-blanco);
+    padding: 1rem 0;
+    box-shadow: 0 4px 20px rgba(22, 59, 97, 0.3);
+}
+
+.header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.logo {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, var(--color-amarillo) 0%, #e8c266 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: var(--color-azul);
+    box-shadow: 0 4px 15px rgba(218, 169, 68, 0.4);
+    flex-shrink: 0;
+}
+
+.header-text {
+    flex: 1;
+    min-width: 200px;
+}
+
+.header-text h1 {
+    font-family: var(--font-primary);
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 0.2rem;
+    line-height: 1.2;
+}
+
+.header-text p { 
+    font-size: 0.8rem; 
+    opacity: 0.9; 
+}
+
+.container { 
+    max-width: 1200px; 
+    margin: 0 auto; 
+    padding: 1rem; 
+}
+
+.nav-tabs {
+    display: flex;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 8px 30px rgba(22, 59, 97, 0.1);
+    margin-bottom: 1.5rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+}
+
+.nav-tab {
+    flex: 1;
+    min-width: 120px;
+    padding: 0.8rem 1rem;
+    background: none;
+    border: none;
+    font-family: var(--font-primary);
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--color-azul);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    white-space: nowrap;
+}
+
+.nav-tab.active {
+    background: linear-gradient(135deg, var(--color-rojo) 0%, #c44339 100%);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.nav-tab:hover { 
+    background: var(--color-amarillo); 
+    color: var(--color-azul); 
+}
+
+.nav-tab.active:hover { 
+    background: linear-gradient(135deg, var(--color-rojo) 0%, #c44339 100%); 
+    color: white; 
+}
+
+.tab-content {
+    display: none;
+    background: white;
+    border-radius: 15px;
+    padding: 1.5rem;
+    box-shadow: 0 10px 40px rgba(22, 59, 97, 0.1);
+    animation: fadeIn 0.5s ease;
+}
+
+.tab-content.active { 
+    display: block; 
+}
+
+@keyframes fadeIn { 
+    from { opacity: 0; transform: translateY(20px); } 
+    to { opacity: 1; transform: translateY(0); } 
+}
+
+.form-section { 
+    margin-bottom: 2rem; 
+}
+
+.form-section h3 {
+    font-family: var(--font-primary);
+    color: var(--color-azul);
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.form-grid { 
+    display: grid; 
+    grid-template-columns: 1fr;
+    gap: 1rem; 
+}
+
+.form-group { 
+    display: flex; 
+    flex-direction: column; 
+}
+
+.form-group label {
+    font-family: var(--font-primary);
+    font-weight: 500;
+    color: var(--color-azul);
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.form-group input, .form-group select, .form-group textarea {
+    width: 100%;    
+    padding: 0.8rem;
+    border: 2px solid #e1e8ed;
+    border-radius: 8px;
+    font-family: var(--font-secondary);
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    outline: none;
+    border-color: var(--color-amarillo);
+    box-shadow: 0 0 0 3px rgba(218, 169, 68, 0.1);
+}
+
+.btn {
+    padding: 0.8rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    font-family: var(--font-primary);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    font-size: 0.9rem;
+    margin: 0.2rem;
+}
+
+.btn-primary { 
+    background: linear-gradient(135deg, var(--color-rojo) 0%, #c44339 100%); 
+    color: white; 
+}
+
+.btn-primary:hover { 
+    transform: translateY(-2px); 
+    box-shadow: 0 5px 15px rgba(163, 54, 48, 0.3); 
+}
+
+.btn-secondary { 
+    background: linear-gradient(135deg, var(--color-amarillo) 0%, #e8c266 100%); 
+    color: var(--color-azul); 
+}
+
+.btn-secondary:hover { 
+    transform: translateY(-2px); 
+    box-shadow: 0 5px 15px rgba(218, 169, 68, 0.3); 
+}
+
+.btn-danger { 
+    background: linear-gradient(135deg, #dc3545 0%, #c82333 100%); 
+    color: white; 
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(22, 59, 97, 0.1);
+    font-size: 0.8rem;
+}
+
+.data-table th {
+    background: linear-gradient(135deg, var(--color-azul) 0%, #1e4a73 100%);
+    color: white;
+    padding: 0.8rem 0.5rem;
+    text-align: left;
+    font-family: var(--font-primary);
+    font-weight: 500;
+    font-size: 0.8rem;
+}
+
+.data-table td { 
+    padding: 0.8rem 0.5rem; 
+    border-bottom: 1px solid #e1e8ed; 
+    word-break: break-word;
+}
+
+.data-table tr:hover { 
+    background: rgba(218, 169, 68, 0.1); 
+}
+
+.status-badge { 
+    padding: 0.3rem 0.6rem; 
+    border-radius: 15px; 
+    font-size: 0.7rem; 
+    font-weight: 500; 
+    white-space: nowrap;
+}
+
+.status-disponible { background: #d4edda; color: #155724; }
+.status-prestado { background: #f8d7da; color: #721c24; }
+.status-activo { background: #cce5ff; color: #004085; }
+.status-vencido { background: #fff3cd; color: #856404; }
+
+.search-container { 
+    margin-bottom: 1.5rem; 
+}
+
+.search-box { 
+    position: relative; 
+    max-width: 100%; 
+}
+
+.search-box input {
+    width: 100%;
+    padding: 0.8rem 1rem 0.8rem 2.5rem;
+    border: 2px solid #e1e8ed;
+    border-radius: 8px;
+    font-size: 0.9rem;
+}
+
+.search-box i { 
+    position: absolute; 
+    left: 0.8rem; 
+    top: 50%; 
+    transform: translateY(-50%); 
+    color: var(--color-azul); 
+}
+
+.search-select-container { 
+    position: relative; 
+}
+
+.search-results {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border: 1px solid #e1e8ed;
+    border-radius: 0 0 8px 8px;
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 1000;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    display: none;
+}
+
+.search-results-item { 
+    padding: 0.8rem; 
+    cursor: pointer; 
+    font-size: 0.8rem; 
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.search-results-item:hover { 
+    background: var(--color-amarillo); 
+    color: var(--color-azul); 
+}
+
+.resumenEstadistico .stats {
+    width: 100% ;
+    display: flex;
+    
+}
+
+.stats { 
+    display: grid; 
+    grid-template-columns: 1fr;
+    gap: 1rem; 
+    margin-bottom: 1.5rem; 
+}
+
+.stat-card {
+    background: linear-gradient(135deg, white 0%, #f8fbff 100%);
+    padding: 1.2rem;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(22, 59, 97, 0.1);
+    text-align: center;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover { 
+    border-color: var(--color-amarillo); 
+    transform: translateY(-3px); 
+}
+
+.stat-card .icon {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, var(--color-amarillo) 0%, #e8c266 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    font-size: 1.2rem;
+    color: var(--color-azul);
+}
+
+.stat-card .number {
+    font-family: var(--font-primary);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--color-rojo);
+    margin-bottom: 0.5rem;
+}
+
+.stat-card .label { 
+    font-family: var(--font-primary); 
+    color: var(--color-azul); 
+    font-weight: 500; 
+    font-size: 0.9rem;
+}
+
+.footer { 
+    background: var(--color-azul); 
+    color: var(--color-blanco); 
+    text-align: center; 
+    padding: 1.5rem 1rem; 
+    margin-top: 2rem; 
+}
+
+.footer p { 
+    font-family: var(--font-secondary); 
+    opacity: 0.9; 
+    font-size: 0.8rem;
+}
+
+/* Estilos para el Login */
+.login-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--color-azul) 0%, #1e4a73 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    padding: 1rem;
+}
+
+.login-container {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+}
+
+.login-header .logo {
+    width: 70px;
+    height: 70px;
+    font-size: 2rem;
+    margin: 0 auto 1rem;
+}
+
+.login-header h2 {
+    font-family: var(--font-primary);
+    color: var(--color-azul);
+    margin-bottom: 0.5rem;
+    font-size: 1.5rem;
+}
+
+.login-header p {
+    color: var(--color-azul);
+    opacity: 0.8;
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 1rem;
+    font-size: 1rem;
+    margin-top: 1rem;
+}
+
+/* Ocultar contenido principal cuando no está autenticado */
+.hidden {
+    display: none !important;
+}
+
+/* MEDIA QUERIES PARA RESPONSIVE DESIGN */
+
+/* Tablets en landscape y desktop pequeño */
+@media (min-width: 768px) {
+    body {
+        font-size: 16px;
+    }
+    
+    .header {
+        padding: 1.5rem 0;
+    }
+    
+    .header-content {
+        padding: 0 2rem;
+        gap: 2rem;
+    }
+    
+    .logo {
+        width: 60px;
+        height: 60px;
+        font-size: 2rem;
+    }
+    
+    .header-text h1 {
+        font-size: 1.8rem;
+    }
+    
+    .header-text p {
+        font-size: 0.9rem;
+    }
+    
+    .container {
+        padding: 2rem;
+    }
+    
+    .nav-tabs {
+        border-radius: 15px;
+        margin-bottom: 2rem;
+        overflow: visible;
+    }
+    
+    .nav-tab {
+        padding: 1rem 2rem;
+        font-size: 1rem;
+        min-width: auto;
+    }
+    
+    .tab-content {
+        padding: 2rem;
+        border-radius: 20px;
+    }
+    
+    .form-section {
+        margin-bottom: 2rem;
+    }
+    
+    .form-section h3 {
+        font-size: 1.3rem;
+    }
+    
+    .form-grid {
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.5rem;
+    }
+    
+    .form-group label {
+        font-size: 1rem;
+    }
+    
+    .form-group input, .form-group select, .form-group textarea {
+        padding: 0.8rem 1rem;
+        font-size: 1rem;
+        border-radius: 10px;
+    }
+    
+    .btn {
+        padding: 0.8rem 2rem;
+        border-radius: 10px;
+        font-size: 1rem;
+    }
+    
+    .data-table {
+        border-radius: 10px;
+        font-size: 1rem;
+    }
+    
+    .data-table th {
+        padding: 1rem;
+        font-size: 1rem;
+    }
+    
+    .data-table td {
+        padding: 1rem;
+    }
+    
+    .status-badge {
+        font-size: 0.8rem;
+        padding: 0.3rem 0.8rem;
+        border-radius: 20px;
+    }
+    
+    .search-box input {
+        padding: 0.8rem 1rem 0.8rem 3rem;
+        border-radius: 10px;
+        font-size: 1rem;
+    }
+    
+    .search-box i {
+        left: 1rem;
+    }
+    
+    .search-results {
+        border-radius: 0 0 10px 10px;
+    }
+    
+    .search-results-item {
+        font-size: 0.9rem;
+    }
+    
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+    }
+    
+    .stat-card {
+        padding: 1.5rem;
+        border-radius: 15px;
+    }
+    
+    .stat-card .icon {
+        width: 60px;
+        height: 60px;
+        font-size: 1.5rem;
+    }
+    
+    .stat-card .number {
+        font-size: 2rem;
+    }
+    
+    .stat-card .label {
+        font-size: 1rem;
+    }
+    
+    .footer {
+        padding: 2rem;
+        margin-top: 3rem;
+    }
+    
+    .footer p {
+        font-size: 1rem;
+    }
+    
+    .login-container {
+        padding: 3rem;
+        border-radius: 20px;
+    }
+    
+    .login-header .logo {
+        width: 80px;
+        height: 80px;
+        font-size: 2.5rem;
+    }
+    
+    .login-header h2 {
+        font-size: 1.8rem;
+    }
+    
+    .login-header p {
+        font-size: 1rem;
+        margin-bottom: 2rem;
+    }
+    
+    .login-btn {
+        font-size: 1.1rem;
+    }
+}
+
+/* Desktop grande */
+@media (min-width: 1024px) {
+    .stats {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* Mejoras específicas para móviles */
+@media (max-width: 767px) {
+    .header-content {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .header-content .btn {
+        margin-top: 1rem;
+        padding: 0.6rem 1.2rem;
+        font-size: 0.8rem;
+    }
+    
+    .nav-tab i {
+        display: none;
+    }
+    
+    .form-section h3 i {
+        display: none;
+    }
+    
+    .data-table {
+        font-size: 0.7rem;
+    }
+    
+    .data-table th,
+    .data-table td {
+        padding: 0.5rem 0.3rem;
+    }
+    
+    .btn {
+        padding: 0.6rem 1rem;
+        font-size: 0.8rem;
+    }
+    
+    .search-box input {
+        padding: 0.7rem 0.7rem 0.7rem 2.2rem;
+    }
+    
+    .search-box i {
+        left: 0.6rem;
+    }
+    
+    /* Tabla responsive - se convierte en cards en móviles */
+    .data-table thead {
+        display: none;
+    }
+    
+    .data-table,
+    .data-table tbody,
+    .data-table tr,
+    .data-table td {
+        display: block;
+    }
+    
+    .data-table tr {
+        border: 1px solid #e1e8ed;
+        border-radius: 8px;
+        margin-bottom: 1rem;
+        padding: 1rem;
+        background: white;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    
+    .data-table td {
+        border: none;
+        border-bottom: 1px solid #f0f0f0;
+        padding: 0.5rem 0;
+        text-align: left;
+    }
+    
+    .data-table td:last-child {
+        border-bottom: none;
+        padding-top: 1rem;
+    }
+    
+    .data-table td:before {
+        content: attr(data-label) ": ";
+        font-weight: bold;
+        color: var(--color-azul);
+        display: inline-block;
+        width: 100px;
+        font-size: 0.8rem;
+    }
+    
+    /* Botones más accesibles en móvil */
+    .data-table td:last-child {
+        text-align: center;
+    }
+    
+    .data-table td:last-child .btn {
+        margin: 0.2rem;
+        padding: 0.5rem 0.8rem;
+        font-size: 0.7rem;
+    }
+}
+
+/* Muy pequeño (menos de 320px) */
+@media (max-width: 320px) {
+    .container {
+        padding: 0.5rem;
+    }
+    
+    .tab-content {
+        padding: 1rem;
+    }
+    
+    .login-container {
+        padding: 1.5rem;
+        margin: 0.5rem;
+    }
+}
+    </style>
+</head>
+<body>
+    <!-- Modal de Login -->
+    <div id="loginModal" class="login-modal">
+        <div class="login-container">
+            <div class="login-header">
+                <div class="logo"><i class="fas fa-lamp"></i></div>
+                <h2>Biblioteca Escuela Sagrada Familia</h2>
+            </div>
+        <form id="loginForm">
+            <div class="form-group">
+                <label>Usuario</label>
+                <input type="text" id="loginUsuario" required>
+            </div>
+            <div class="form-group">
+                <label>Contraseña</label>
+                <input type="password" id="loginPassword" required>
+            </div>
+            <button type="submit" class="btn btn-primary login-btn">
+                <i class="fas fa-sign-in-alt"></i> Iniciar Sesión
+            </button>
+        </form>
+        </div>
+    </div>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo"><i class="fas fa-lamp"></i></div>
+            <div class="header-text">
+                <h1>Biblioteca Escuela Sagrada Familia</h1>
+                <p>Sistema de Gestión Digital - Casilda, Santa Fe</p>
+            </div>
+            <button class="btn btn-secondary" onclick="cerrarSesion()" style="margin-left: auto;">
+                <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+            </button>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="stats">
+             <div class="stat-card">
+                <div class="icon"><i class="fas fa-book"></i></div>
+                <div class="number" id="totalLibros">0</div>
+                <div class="label">Total de Libros</div>
+            </div>
+            <div class="stat-card">
+                <div class="icon"><i class="fas fa-book-open"></i></div>
+                <div class="number" id="librosPrestados">0</div>
+                <div class="label">Libros Prestados</div>
+            </div>
+            <div class="stat-card">
+                <div class="icon"><i class="fas fa-users"></i></div>
+                <div class="number" id="totalEstudiantes">0</div>
+                <div class="label">Usuarios Registrados</div>
+            </div>
+            <div class="stat-card">
+                <div class="icon"><i class="fas fa-exclamation-triangle"></i></div>
+                <div class="number" id="prestamosVencidos">0</div>
+                <div class="label">Préstamos Vencidos</div>
+            </div>
+        </div>
+
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showTab('libros')"><i class="fas fa-book"></i> Gestión de Libros</button>
+            <button class="nav-tab" onclick="showTab('estudiantes')"><i class="fas fa-users"></i> Usuarios</button>
+            <button class="nav-tab" onclick="showTab('prestamos')"><i class="fas fa-exchange-alt"></i> Préstamos</button>
+            <button class="nav-tab" onclick="showTab('reportes')"><i class="fas fa-chart-bar"></i> Reportes</button>
+        </div>
+
+        <div id="libros" class="tab-content active">
+            <div class="form-section">
+                <h3 id="formLibroTitle"><i class="fas fa-plus-circle"></i> Agregar Nuevo Libro</h3>
+                <form id="formLibro">
+                    <div class="form-grid">
+                        <div class="form-group"><label>Título</label><input type="text" id="titulo" required></div>
+                        <div class="form-group"><label>Autor</label><input type="text" id="autor"></div>
+                        <div class="form-group"><label>Código</label><input type="text" id="codigo"></div>
+                        <div class="form-group"><label>Editorial</label><input type="text" id="editorial"></div>
+                        <div class="form-group"><label>Año de Publicación</label><input type="number" id="anioPublicacion"></div>
+                        <div class="form-group">
+                            <label>Categoría</label>
+                            <select id="categoria" required>
+                                <option value="">Seleccionar categoría</option>
+                                <option value="Literatura">Literatura</option>
+                                <option value="Ciencias">Ciencias</option>
+                                <option value="Historia">Historia</option>
+                                <option value="Matemáticas">Matemáticas</option>
+                                <option value="Idiomas">Idiomas</option>
+                                <option value="Arte">Arte</option>
+                                <option value="Educación Física">Educación Física</option>
+                                <option value="Religión">Religión</option>
+                                <option value="Filosofía">Filosofía</option>
+                                <option value="Otros">Otros</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group"><label>Descripción</label><textarea id="descripcion" rows="3"></textarea></div><br>
+                    <button type="submit" class="btn btn-primary" id="btnGuardarLibro"><i class="fas fa-save"></i> Guardar Libro</button>
+                </form>
+            </div>
+            <div class="form-section">
+                <h3><i class="fas fa-search"></i> Buscar Libros</h3>
+                <div class="search-container"><div class="search-box"><input type="text" id="buscarLibro" placeholder="Buscar por título, autor o código..."><i class="fas fa-search"></i></div></div>
+                <table class="data-table" id="tablaLibros">
+                    <thead><tr><th>Título</th><th>Autor</th><th>Código</th><th>Categoría</th><th>Estado</th><th>Acciones</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="estudiantes" class="tab-content">
+            <div class="form-section">
+                <h3 id="formEstudianteTitle"><i class="fas fa-user-plus"></i>Registrar Usuario</h3>
+                <form id="formEstudiante">
+                    <div class="form-grid">
+                        <div class="form-group"><label>Nombre Completo</label><input type="text" id="nombreEstudiante" required></div>
+                        <div class="form-group"><label>DNI</label><input type="text" id="dniEstudiante" required></div>
+                        <div class="form-group">
+                            <label>Curso</label>
+                            <select id="cursoEstudiante" required>
+                                <option value="">Seleccionar curso</option>
+                                <option value="1° Año - A">1° Año - A</option>
+                                <option value="1° Año - B">1° Año - B</option>
+                                <option value="2° Año - A">2° Año - A</option>
+                                <option value="2° Año - B">2° Año - B</option>
+                                <option value="3° Año - A">3° Año - A</option>
+                                <option value="3° Año - B">3° Año - B</option>
+                                <option value="4° Año - A">4° Año - A</option>
+                                <option value="4° Año - B">4° Año - B</option>
+                                <option value="5° Año - A">5° Año - A</option>
+                                <option value="5° Año - B">5° Año - B</option>
+                                <option value="6° Año - A">6° Año - A</option>
+                                <option value="6° Año - B">6° Año - B</option>
+                                <option value="docente">Docente</option>
+                                <option value="administrativo">Administrativo</option>
+                            </select>
+                        </div>
+                        <div class="form-group"><label>Teléfono</label><input type="tel" id="telefonoEstudiante" required></div>
+                        <div class="form-group"><label>Email</label><input type="email" id="emailEstudiante"></div>
+                    </div><br>
+                    <button type="submit" class="btn btn-primary" id="btnGuardarEstudiante"><i class="fas fa-save"></i> Registrar Usuario</button>
+                </form>
+            </div>
+            <div class="form-section">
+                <h3><i class="fas fa-search"></i> Buscar Usuario</h3>
+                <div class="search-container"><div class="search-box"><input type="text" id="buscarEstudiante" placeholder="Buscar por nombre o DNI..."><i class="fas fa-search"></i></div></div>
+                <table class="data-table" id="tablaEstudiantes">
+                    <thead><tr><th>Nombre</th><th>DNI</th><th>Curso</th><th>Teléfono</th><th>Email</th><th>Acciones</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="prestamos" class="tab-content">
+            <div class="form-section">
+                <h3><i class="fas fa-handshake"></i> Nuevo Préstamo</h3>
+                <form id="formPrestamo">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Buscar Usuario (por Nombre o DNI)</label>
+                            <div class="search-select-container">
+                                <input type="text" id="buscarEstudiantePrestamo" placeholder="Escriba para buscar..." autocomplete="off" required>
+                                <input type="hidden" id="estudianteIdPrestamo">
+                                <div class="search-results" id="resultadosEstudiante"></div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Buscar Libro (por Título o Código)</label>
+                             <div class="search-select-container">
+                                <input type="text" id="buscarLibroPrestamo" placeholder="Escriba para buscar..." autocomplete="off" required>
+                                <input type="hidden" id="libroIdPrestamo">
+                                <div class="search-results" id="resultadosLibro"></div>
+                            </div>
+                        </div>
+                        <div class="form-group"><label>Fecha de Préstamo</label><input type="date" id="fechaPrestamo" required></div>
+                        <div class="form-group"><label>Fecha de Devolución</label><input type="date" id="fechaDevolucion" required></div>
+                    </div>
+                    <div class="form-group"><label>Observaciones</label><textarea id="observacionesPrestamo" rows="3"></textarea></div><br>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Registrar Préstamo</button>
+                </form>
+            </div>
+            <div class="form-section">
+                <h3><i class="fas fa-list"></i> Préstamos Activos</h3>
+                <table class="data-table" id="tablaPrestamos">
+                    <thead><tr><th>Usuario</th><th>Libro</th><th>Fecha Préstamo</th><th>Fecha Devolución</th><th>Estado</th><th>Acciones</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="reportes" class="tab-content">
+            <div class="form-section">
+                <h3><i class="fas fa-chart-bar"></i> Reportes del Sistema</h3>
+                <div class="form-grid">
+                    <button class="btn btn-secondary" onclick="generarReporteLibros()"><i class="fas fa-file-pdf"></i> Reporte de Libros</button>
+                    <button class="btn btn-secondary" onclick="generarReporteEstudiantes()"><i class="fas fa-file-pdf"></i> Reporte de Usuarios</button>
+                    <button class="btn btn-secondary" onclick="generarReportePrestamos()"><i class="fas fa-file-pdf"></i> Reporte de Préstamos</button>
+                    <button class="btn btn-secondary" onclick="generarReporteVencidos()"><i class="fas fa-file-pdf"></i> Préstamos Vencidos</button>
+                </div>
+            </div>
+            <div class="form-section">
+                <h3><i class="fas fa-info-circle"></i> Resumen Estadístico</h3>
+                <div id="resumenEstadistico"></div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; <span id="year"></span> Biblioteca Escuela Sagrada Familia - Casilda, Santa Fe</p>
+        <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+    </footer>
+
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+
+    let estadoEdicion = { libroId: null, estudianteId: null };
+    let usuarioActual = null;
+    let sessionActive = false;
+
+    // INICIALIZACIÓN DE SUPABASE con tus credenciales
+    const SUPABASE_URL = 'https://cgwtsazbwjuibknzovfe.supabase.co'; 
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNnd3RzYXpid2p1aWJrbnpvdmZlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTAyNzU3MTIsImV4cCI6MjA2NTg1MTcxMn0.mBrtiyyLVJHUrapBOVnZhbXXaSunoplT4n3BLNshz_w'; 
+
+    const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+// --- SISTEMA DE AUTENTICACIÓN ---
+async function verificarLogin(usuario, password) {
+    const { data, error } = await supabaseClient
+        .from('usuarios')
+        .select('*')
+        .eq('usuario', usuario)
+        .eq('password', password)
+        .eq('activo', true)
+        .single();
+    
+    return { data, error };
+}
+
+function mostrarLogin() {
+    document.getElementById('loginModal').style.display = 'flex';
+    ocultarContenidoPrincipal();
+}
+
+function ocultarLogin() {
+    document.getElementById('loginModal').style.display = 'none';
+    mostrarContenidoPrincipal();
+}
+
+function ocultarContenidoPrincipal() {
+    document.querySelector('.header').classList.add('hidden');
+    document.querySelector('.container').classList.add('hidden');
+    document.querySelector('.footer').classList.add('hidden');
+}
+
+function mostrarContenidoPrincipal() {
+    document.querySelector('.header').classList.remove('hidden');
+    document.querySelector('.container').classList.remove('hidden');
+    document.querySelector('.footer').classList.remove('hidden');
+}
+
+function cerrarSesion() {
+    usuarioActual = null;
+    sessionActive = false;
+    localStorage.removeItem('bibliotecaSession');
+    mostrarLogin();
+    mostrarAlerta('Sesión cerrada', 'success');
+}
+
+// Manejo del formulario de login
+document.addEventListener('DOMContentLoaded', function() {
+    document.getElementById('loginForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        const usuario = document.getElementById('loginUsuario').value;
+        const password = document.getElementById('loginPassword').value;
+        
+        const { data, error } = await verificarLogin(usuario, password);
+        
+        if (error || !data) {
+            mostrarAlerta('Usuario o contraseña incorrectos', 'error');
+            return;
+        }
+        
+        usuarioActual = data;
+        sessionActive = true;
+        localStorage.setItem('bibliotecaSession', JSON.stringify({
+            usuario: data.usuario,
+            nombre: data.nombre,
+            timestamp: Date.now()
+        }));
+        
+        ocultarLogin();
+        mostrarAlerta(`Bienvenido/a, ${data.nombre}`, 'success');
+        
+        // Cargar datos iniciales
+        await cargarLibros();
+        await cargarEstudiantes();
+        await cargarPrestamos();
+        await actualizarEstadisticas();
+    });
+});
+
+    // --- FUNCIÓN DE ALERTA CON TOASTIFY ---
+    function mostrarAlerta(mensaje, tipo) {
+        Toastify({
+            text: mensaje,
+            duration: 3000,
+            close: true,
+            gravity: "top", 
+            position: "right", 
+            stopOnFocus: true,
+            style: {
+                background: tipo === 'success' 
+                    ? "linear-gradient(to right, #28a745, #20c997)" 
+                    : "linear-gradient(to right, #dc3545, #b32532)",
+            },
+        }).showToast();
+    }
+
+    // --- GESTIÓN DE PESTAÑAS ---
+    function showTab(tabName) {
+        document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+        document.querySelectorAll('.nav-tab').forEach(btn => btn.classList.remove('active'));
+        document.getElementById(tabName).classList.add('active');
+        event.currentTarget.classList.add('active');
+        
+        resetearFormularioLibro();
+        resetearFormularioEstudiante();
+
+        switch(tabName) {
+            case 'libros': cargarLibros(); break;
+            case 'estudiantes': cargarEstudiantes(); break;
+            case 'prestamos': cargarPrestamos(); break;
+            case 'reportes': generarResumenEstadistico(); break;
+        }
+    }
+    
+    // --- ESTADÍSTICAS ---
+    async function actualizarEstadisticas() {
+        // Total de libros
+        const { count: totalLibros, error: errLibros } = await supabaseClient
+            .from('libros')
+            .select('*', { count: 'exact', head: true });
+
+        // Total de usuarios
+        const { count: totalEstudiantes, error: errEst } = await supabaseClient
+            .from('estudiantes')
+            .select('*', { count: 'exact', head: true });
+
+        // Libros prestados
+        const { count: librosPrestados, error: errPres } = await supabaseClient
+            .from('libros')
+            .select('*', { count: 'exact', head: true })
+            .eq('estado', 'prestado');
+        
+        // Préstamos vencidos
+        const hoy = new Date().toISOString().split('T')[0];
+        const { count: prestamosVencidos, error: errVenc } = await supabaseClient
+            .from('prestamos')
+            .select('*', { count: 'exact', head: true })
+            .eq('estado', 'activo')
+            .lt('fecha_devolucion', hoy);
+
+        document.getElementById('totalLibros').textContent = errLibros ? 0 : totalLibros;
+        document.getElementById('librosPrestados').textContent = errPres ? 0 : librosPrestados;
+        document.getElementById('totalEstudiantes').textContent = errEst ? 0 : totalEstudiantes;
+        document.getElementById('prestamosVencidos').textContent = errVenc ? 0 : prestamosVencidos;
+    }
+
+    // --- GESTIÓN DE LIBROS ---
+document.getElementById('formLibro').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    // Obtenemos el valor del año por separado para poder validarlo.
+    const anioValor = document.getElementById('anioPublicacion').value;
+
+    const libroData = {
+        titulo: document.getElementById('titulo').value,
+        autor: document.getElementById('autor').value,
+        isbn: document.getElementById('codigo').value,
+        editorial: document.getElementById('editorial').value,
+        
+        anio_publicacion: anioValor ? parseInt(anioValor, 10) : null,
+        
+        categoria: document.getElementById('categoria').value,
+        descripcion: document.getElementById('descripcion').value
+    };
+
+    let error;
+    if (estadoEdicion.libroId !== null) {
+        // Modo Edición
+        const { error: updateError } = await supabaseClient.from('libros').update(libroData).eq('id', estadoEdicion.libroId);
+        error = updateError;
+    } else {
+        // Modo Creación
+        const { error: insertError } = await supabaseClient.from('libros').insert([libroData]);
+        error = insertError;
+    }
+
+    if (error) {
+        console.error('Error al guardar libro:', error);
+        mostrarAlerta('Error al guardar el libro: ' + error.message, 'error');
+    } else {
+        mostrarAlerta(estadoEdicion.libroId ? 'Libro actualizado' : 'Libro agregado', 'success');
+        resetearFormularioLibro();
+        await cargarLibros();
+        await actualizarEstadisticas();
+    }
+    });
+
+    async function cargarLibros() {
+        const { data: libros, error } = await supabaseClient.from('libros').select('*').order('titulo');
+        if (error) {
+            console.error('Error cargando libros:', error);
+            return;
+        }
+
+        const tbody = document.querySelector('#tablaLibros tbody');
+        tbody.innerHTML = '';
+        libros.forEach(libro => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td><strong>${libro.titulo}</strong></td><td>${libro.autor || ''}</td><td>${libro.isbn || 'N/A'}</td><td>${libro.categoria || 'Sin categoría'}</td><td><span class="status-badge status-${libro.estado}">${libro.estado}</span></td>
+                <td>
+                    <button class="btn btn-secondary" onclick="editarLibro(${libro.id})" style="padding:0.4rem 0.8rem;"><i class="fas fa-edit"></i></button>
+                    <button class="btn btn-danger" onclick="eliminarLibro(${libro.id})" style="padding:0.4rem 0.8rem;"><i class="fas fa-trash"></i></button>
+                </td>`;
+            tbody.appendChild(row);
+        });
+    }
+    
+    async function editarLibro(id) {
+        const { data: libro, error } = await supabaseClient.from('libros').select('*').eq('id', id).single();
+        if (error || !libro) {
+            mostrarAlerta('No se pudo encontrar el libro para editar.', 'error');
+            return;
+        }
+        
+        document.getElementById('titulo').value = libro.titulo;
+        document.getElementById('autor').value = libro.autor;
+        document.getElementById('codigo').value = libro.isbn;
+        document.getElementById('editorial').value = libro.editorial;
+        document.getElementById('anioPublicacion').value = libro.anio_publicacion;
+        document.getElementById('categoria').value = libro.categoria;
+        document.getElementById('descripcion').value = libro.descripcion;
+
+        document.getElementById('formLibroTitle').innerHTML = '<i class="fas fa-edit"></i> Editar Libro';
+        document.getElementById('btnGuardarLibro').innerHTML = '<i class="fas fa-save"></i> Actualizar Libro';
+        
+        estadoEdicion.libroId = id;
+        document.getElementById('formLibroTitle').scrollIntoView();
+    }
+
+    function resetearFormularioLibro() {
+        document.getElementById('formLibro').reset();
+        document.getElementById('formLibroTitle').innerHTML = '<i class="fas fa-plus-circle"></i> Agregar Nuevo Libro';
+        document.getElementById('btnGuardarLibro').innerHTML = '<i class="fas fa-save"></i> Guardar Libro';
+        estadoEdicion.libroId = null;
+    }
+    
+    async function eliminarLibro(id) {
+        if (confirm('¿Estás seguro de que deseas eliminar este libro?')) {
+            const { error } = await supabaseClient.from('libros').delete().eq('id', id);
+            if (error) {
+                mostrarAlerta('Error al eliminar. Es posible que el libro tenga préstamos asociados.', 'error');
+            } else {
+                mostrarAlerta('Libro eliminado.', 'success');
+                await cargarLibros();
+                await actualizarEstadisticas();
+            }
+        }
+    }
+
+    document.getElementById('buscarLibro').addEventListener('input', e => {
+        const termino = e.target.value.toLowerCase();
+        document.querySelectorAll('#tablaLibros tbody tr').forEach(fila => {
+            fila.style.display = fila.textContent.toLowerCase().includes(termino) ? '' : 'none';
+        });
+    });
+
+    // --- GESTIÓN DE USUARIOS ---
+    document.getElementById('formEstudiante').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const estudianteData = {
+            nombre: document.getElementById('nombreEstudiante').value,
+            dni: document.getElementById('dniEstudiante').value,
+            curso: document.getElementById('cursoEstudiante').value,
+            telefono: document.getElementById('telefonoEstudiante').value,
+            email: document.getElementById('emailEstudiante').value,
+        };
+
+        let error;
+        if (estadoEdicion.estudianteId !== null) {
+            const { error: updateError } = await supabaseClient.from('estudiantes').update(estudianteData).eq('id', estadoEdicion.estudianteId);
+            error = updateError;
+        } else {
+            const { error: insertError } = await supabaseClient.from('estudiantes').insert([estudianteData]);
+            error = insertError;
+        }
+
+        if (error) {
+            mostrarAlerta('Error al guardar usuario: ' + error.message, 'error');
+        } else {
+            mostrarAlerta(estadoEdicion.estudianteId ? 'Usuario actualizado' : 'Usuario registrado', 'success');
+            resetearFormularioEstudiante();
+            await cargarEstudiantes();
+            await actualizarEstadisticas();
+        }
+    });
+
+    async function cargarEstudiantes() {
+        const { data: estudiantes, error } = await supabaseClient.from('estudiantes').select('*').order('nombre');
+        if (error) {
+            console.error('Error cargando usuarios:', error); return;
+        }
+        const tbody = document.querySelector('#tablaEstudiantes tbody');
+        tbody.innerHTML = '';
+        estudiantes.forEach(estudiante => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td><strong>${estudiante.nombre}</strong></td><td>${estudiante.dni}</td><td>${estudiante.curso}</td><td>${estudiante.telefono || 'N/A'}</td><td>${estudiante.email || 'N/A'}</td>
+                <td>
+                    <button class="btn btn-secondary" onclick="editarEstudiante(${estudiante.id})" style="padding:0.4rem 0.8rem;"><i class="fas fa-edit"></i></button>
+                    <button class="btn btn-danger" onclick="eliminarEstudiante(${estudiante.id})" style="padding:0.4rem 0.8rem;"><i class="fas fa-trash"></i></button>
+                </td>`;
+            tbody.appendChild(row);
+        });
+    }
+    
+    async function editarEstudiante(id) {
+        const { data: estudiante, error } = await supabaseClient.from('estudiantes').select('*').eq('id', id).single();
+        if (error || !estudiante) {
+            mostrarAlerta('No se pudo encontrar al usuario.', 'error');
+            return;
+        }
+
+        document.getElementById('nombreEstudiante').value = estudiante.nombre;
+        document.getElementById('dniEstudiante').value = estudiante.dni;
+        document.getElementById('cursoEstudiante').value = estudiante.curso;
+        document.getElementById('telefonoEstudiante').value = estudiante.telefono;
+        document.getElementById('emailEstudiante').value = estudiante.email;
+
+        document.getElementById('formEstudianteTitle').innerHTML = '<i class="fas fa-user-edit"></i> Editar Usuario';
+        document.getElementById('btnGuardarEstudiante').innerHTML = '<i class="fas fa-save"></i> Actualizar Usuario';
+
+        estadoEdicion.estudianteId = id;
+        document.getElementById('formEstudianteTitle').scrollIntoView();
+    }
+
+    function resetearFormularioEstudiante() {
+        document.getElementById('formEstudiante').reset();
+        document.getElementById('formEstudianteTitle').innerHTML = '<i class="fas fa-user-plus"></i> Registrar Usuario';
+        document.getElementById('btnGuardarEstudiante').innerHTML = '<i class="fas fa-save"></i> Registrar Usuario';
+        estadoEdicion.estudianteId = null;
+    }
+
+    async function eliminarEstudiante(id) {
+         if (confirm('¿Estás seguro de que deseas eliminar este usuario?')) {
+            const { error } = await supabaseClient.from('estudiantes').delete().eq('id', id);
+            if (error) {
+                mostrarAlerta('Error al eliminar. Es posible que el usuario tenga préstamos asociados.', 'error');
+            } else {
+                mostrarAlerta('Usuario eliminado.', 'success');
+                await cargarEstudiantes();
+                await actualizarEstadisticas();
+            }
+        }
+    }
+
+    document.getElementById('buscarEstudiante').addEventListener('input', e => {
+        const termino = e.target.value.toLowerCase();
+        document.querySelectorAll('#tablaEstudiantes tbody tr').forEach(fila => {
+            fila.style.display = fila.textContent.toLowerCase().includes(termino) ? '' : 'none';
+        });
+    });
+
+    // --- GESTIÓN DE PRÉSTAMOS ---
+    document.getElementById('formPrestamo').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const libroId = parseInt(document.getElementById('libroIdPrestamo').value);
+        const estudianteId = parseInt(document.getElementById('estudianteIdPrestamo').value);
+        
+        if (!libroId || !estudianteId) {
+            mostrarAlerta('Debe seleccionar un usuario y un libro válidos.', 'error'); return;
+        }
+        
+        const prestamoData = {
+            libro_id: libroId,
+            estudiante_id: estudianteId,
+            fecha_prestamo: document.getElementById('fechaPrestamo').value,
+            fecha_devolucion: document.getElementById('fechaDevolucion').value,
+            observaciones: document.getElementById('observacionesPrestamo').value,
+            estado: 'activo'
+        };
+
+        const { error: prestamoError } = await supabaseClient.from('prestamos').insert([prestamoData]);
+
+        if (prestamoError) {
+            mostrarAlerta('Error al registrar el préstamo: ' + prestamoError.message, 'error');
+        } else {
+            const { error: libroError } = await supabaseClient.from('libros').update({ estado: 'Prestado' }).eq('id', libroId);
+            if (libroError) {
+                mostrarAlerta('Préstamo creado, pero hubo un error al actualizar el estado del libro.', 'error');
+            } else {
+                mostrarAlerta('Préstamo registrado exitosamente.', 'success');
+            }
+
+            document.getElementById('formPrestamo').reset();
+            configurarFechas();
+            await cargarLibros(); 
+            await cargarPrestamos();
+            await actualizarEstadisticas();
+        }
+    });
+
+    async function cargarPrestamos() {
+         const { data: prestamos, error } = await supabaseClient
+            .from('prestamos')
+            .select(`
+                id,
+                fecha_prestamo,
+                fecha_devolucion,
+                libros ( id, titulo ),
+                estudiantes ( nombre )
+            `)
+            .eq('estado', 'activo')
+            .order('fecha_devolucion');
+
+        if (error) {
+            console.error('Error cargando préstamos:', error); return;
+        }
+
+        const tbody = document.querySelector('#tablaPrestamos tbody');
+        tbody.innerHTML = '';
+        const hoy = new Date();
+        hoy.setHours(0, 0, 0, 0);
+
+        prestamos.forEach(prestamo => {
+            if (!prestamo.libros || !prestamo.estudiantes) return; 
+
+            const fechaDevolucion = new Date(prestamo.fecha_devolucion + 'T00:00:00'); 
+            const estadoClase = fechaDevolucion < hoy ? 'vencido' : 'activo';
+            
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td><strong>${prestamo.estudiantes.nombre}</strong></td>
+                <td>${prestamo.libros.titulo}</td>
+                <td>${new Date(prestamo.fecha_prestamo + 'T00:00:00').toLocaleDateString("es-AR")}</td>
+                <td>${fechaDevolucion.toLocaleDateString("es-AR")}</td>
+                <td><span class="status-badge status-${estadoClase}">${estadoClase}</span></td>
+                <td><button class="btn btn-primary" onclick="devolverLibro(${prestamo.id}, ${prestamo.libros.id})" style="padding:0.4rem 0.8rem;"><i class="fas fa-undo"></i> Devolver</button></td>`;
+            tbody.appendChild(row);
+        });
+    }
+
+    async function devolverLibro(prestamoId, libroId) {
+        if (confirm('¿Confirmar la devolución de este libro?')) {
+            const { error: prestamoError } = await supabaseClient.from('prestamos')
+                .update({ estado: 'devuelto', fecha_devolucion_real: new Date().toISOString().split('T')[0] })
+                .eq('id', prestamoId);
+
+            if (prestamoError) {
+                mostrarAlerta('Error al actualizar el préstamo.', 'error'); return;
+            }
+
+            const { error: libroError } = await supabaseClient.from('libros').update({ estado: 'Disponible' }).eq('id', libroId);
+            
+            if (libroError) {
+                mostrarAlerta('Estado del préstamo actualizado, pero falló la actualización del libro.', 'error');
+            } else {
+                mostrarAlerta('Libro devuelto exitosamente.', 'success');
+            }
+
+            await cargarLibros(); 
+            await cargarPrestamos();
+            await actualizarEstadisticas();
+        }
+    }
+    
+    document.getElementById('buscarEstudiantePrestamo').addEventListener('input', async function(e) {
+        const searchTerm = e.target.value.toLowerCase();
+        const resultsContainer = document.getElementById('resultadosEstudiante');
+        resultsContainer.innerHTML = '';
+        if (searchTerm.length < 2) { resultsContainer.style.display = 'none'; return; }
+        
+        const { data, error } = await supabaseClient.from('estudiantes')
+            .select('*')
+            .or(`nombre.ilike.%${searchTerm}%,dni.ilike.%${searchTerm}%`)
+            .limit(10);
+        
+        if (!error && data.length > 0) {
+            data.forEach(est => {
+                const item = document.createElement('div');
+                item.className = 'search-results-item';
+                item.textContent = `${est.nombre} (DNI: ${est.dni})`;
+                item.onclick = () => selectEstudiante(est.id, est.nombre);
+                resultsContainer.appendChild(item);
+            });
+            resultsContainer.style.display = 'block';
+        } else { resultsContainer.style.display = 'none'; }
+    });
+
+    document.getElementById('buscarLibroPrestamo').addEventListener('input', async function(e) {
+        const searchTerm = e.target.value.toLowerCase();
+        const resultsContainer = document.getElementById('resultadosLibro');
+        resultsContainer.innerHTML = '';
+        if (searchTerm.length < 2) { resultsContainer.style.display = 'none'; return; }
+
+        const { data, error } = await supabaseClient.from('libros')
+            .select('*')
+            .eq('estado', 'disponible')
+            .or(`titulo.ilike.%${searchTerm}%,isbn.ilike.%${searchTerm}%`)
+            .limit(10);
+                    
+        if (!error && data.length > 0) {
+            data.forEach(libro => {
+                const item = document.createElement('div');
+                item.className = 'search-results-item';
+                item.textContent = `${libro.titulo} (Cód: ${libro.isbn || 'N/A'})`;
+                item.onclick = () => selectLibro(libro.id, libro.titulo);
+                resultsContainer.appendChild(item);
+            });
+            resultsContainer.style.display = 'block';
+        } else { resultsContainer.style.display = 'none'; }
+    });
+
+    function selectEstudiante(id, nombre) {
+        document.getElementById('buscarEstudiantePrestamo').value = nombre;
+        document.getElementById('estudianteIdPrestamo').value = id;
+        document.getElementById('resultadosEstudiante').style.display = 'none';
+    }
+
+    function selectLibro(id, titulo) {
+        document.getElementById('buscarLibroPrestamo').value = titulo;
+        document.getElementById('libroIdPrestamo').value = id;
+        document.getElementById('resultadosLibro').style.display = 'none';
+    }
+
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('.search-select-container')) {
+            document.getElementById('resultadosEstudiante').style.display = 'none';
+            document.getElementById('resultadosLibro').style.display = 'none';
+        }
+    });
+
+    function configurarFechas() {
+        const hoy = new Date();
+        const fechaDevolucion = new Date();
+        fechaDevolucion.setDate(fechaDevolucion.getDate() + 14);
+        document.getElementById('fechaPrestamo').value = hoy.toISOString().split('T')[0];
+        document.getElementById('fechaDevolucion').value = fechaDevolucion.toISOString().split('T')[0];
+    }
+
+    // --- REPORTES Y ESTADÍSTICAS ---
+async function generarReporteLibros() {
+    const { data: libros, error } = await supabaseClient.from('libros').select('*').order('titulo');
+    if (error) {
+        mostrarAlerta('Error al generar reporte de libros: ' + error.message, 'error');
+        return;
+    }
+
+    let reporte = "REPORTE DE LIBROS - BIBLIOTECA ESCUELA SAGRADA FAMILIA\n" + "=".repeat(60) + "\n\n";
+    reporte += `Total de libros: ${libros.length}\n\n`;
+    libros.forEach(libro => {
+        reporte += `Título: ${libro.titulo}\n`;
+        reporte += `Autor: ${libro.autor || 'N/A'}\n`;
+        reporte += `Código: ${libro.isbn || 'N/A'}\n`;
+        reporte += `Estado: ${libro.estado}\n`;
+        reporte += "----------------------------------------\n";
+    });
+    descargarReporte(reporte, 'reporte_libros.txt');
+}
+
+async function generarReporteEstudiantes() {
+    const { data: estudiantes, error } = await supabaseClient.from('estudiantes').select('*').order('nombre');
+    if (error) {
+        mostrarAlerta('Error al generar reporte de estudiantes: ' + error.message, 'error');
+        return;
+    }
+
+    let reporte = "REPORTE DE ESTUDIANTES - BIBLIOTECA ESCUELA SAGRADA FAMILIA\n" + "=".repeat(60) + "\n\n";
+    reporte += `Total de estudiantes: ${estudiantes.length}\n\n`;
+    estudiantes.forEach(estudiante => {
+        reporte += `Nombre: ${estudiante.nombre}\n`;
+        reporte += `DNI: ${estudiante.dni}\n`;
+        reporte += `Curso: ${estudiante.curso || 'N/A'}\n`;
+        reporte += `Teléfono: ${estudiante.telefono || 'N/A'}\n`;
+        reporte += "----------------------------------------\n";
+    });
+    descargarReporte(reporte, 'reporte_estudiantes.txt');
+}
+
+async function generarReportePrestamos() {
+    const { data: prestamos, error } = await supabaseClient
+        .from('prestamos')
+        .select(`
+            *,
+            libros ( titulo ),
+            estudiantes ( nombre )
+        `)
+        .order('fecha_prestamo');
+
+    if (error) {
+        mostrarAlerta('Error al generar reporte de préstamos: ' + error.message, 'error');
+        return;
+    }
+
+    let reporte = "REPORTE DE TODOS LOS PRÉSTAMOS (ACTIVOS Y DEVUELTOS)\n" + "=".repeat(60) + "\n\n";
+    prestamos.forEach(p => {
+        reporte += `ID Préstamo: ${p.id}\n`;
+        reporte += `Estudiante: ${p.estudiantes ? p.estudiantes.nombre : 'N/A'}\n`;
+        reporte += `Libro: ${p.libros ? p.libros.titulo : 'N/A'}\n`;
+        reporte += `Fecha Préstamo: ${new Date(p.fecha_prestamo + 'T00:00:00').toLocaleDateString("es-AR")}\n`;
+        reporte += `Fecha Devolución Pactada: ${new Date(p.fecha_devolucion + 'T00:00:00').toLocaleDateString("es-AR")}\n`;
+        reporte += `Estado: ${p.estado}\n`;
+        if(p.fecha_devolucion_real) {
+            reporte += `Fecha Devolución Real: ${new Date(p.fecha_devolucion_real + 'T00:00:00').toLocaleDateString("es-AR")}\n`;
+        }
+        reporte += "----------------------------------------\n";
+    });
+    descargarReporte(reporte, 'reporte_prestamos_todos.txt');
+}
+
+
+async function generarReporteVencidos() {
+    const hoy = new Date().toISOString().split('T')[0];
+    const { data: prestamos, error } = await supabaseClient
+        .from('prestamos')
+        .select(`
+            *,
+            libros ( titulo ),
+            estudiantes ( nombre )
+        `)
+        .eq('estado', 'activo')
+        .lt('fecha_devolucion', hoy);
+
+    if (error) {
+        mostrarAlerta('Error al generar reporte de vencidos: ' + error.message, 'error');
+        return;
+    }
+
+    let reporte = "REPORTE DE PRÉSTAMOS VENCIDOS\n" + "=".repeat(60) + "\n\n";
+    if (prestamos.length === 0) {
+        reporte += "No hay préstamos vencidos a la fecha.";
+    } else {
+        prestamos.forEach(p => {
+            reporte += `Estudiante: ${p.estudiantes ? p.estudiantes.nombre : 'N/A'}\n`;
+            reporte += `Libro: ${p.libros ? p.libros.titulo : 'N/A'}\n`;
+            reporte += `Fecha Devolución: ${new Date(p.fecha_devolucion + 'T00:00:00').toLocaleDateString("es-AR")}\n`;
+            reporte += "----------------------------------------\n";
+        });
+    }
+    descargarReporte(reporte, 'reporte_prestamos_vencidos.txt');
+}
+
+async function generarResumenEstadistico() { 
+    const resumenContainer = document.getElementById('resumenEstadistico');
+    resumenContainer.innerHTML = `<p>Cargando resumen...</p>`;
+
+    // Usamos las mismas funciones que para los contadores del encabezado
+    const { count: totalLibros } = await supabaseClient.from('libros').select('*', { count: 'exact', head: true });
+    const { count: librosPrestados } = await supabaseClient.from('libros').select('*', { count: 'exact', head: true }).eq('estado', 'prestado');
+    const { count: totalEstudiantes } = await supabaseClient.from('estudiantes').select('*', { count: 'exact', head: true });
+    const { count: prestamosActivos } = await supabaseClient.from('prestamos').select('*', { count: 'exact', head: true }).eq('estado', 'activo');
+    const { count: prestamosDevueltos } = await supabaseClient.from('prestamos').select('*', { count: 'exact', head: true }).eq('estado', 'devuelto');
+
+    const hoy = new Date().toISOString().split('T')[0];
+    const { count: prestamosVencidos } = await supabaseClient.from('prestamos').select('*', { count: 'exact', head: true }).eq('estado', 'activo').lt('fecha_devolucion', hoy);
+
+    // Obtener la categoría más popular (ejemplo de consulta más avanzada)
+    const { data: categorias, error } = await supabaseClient.from('libros').select('categoria');
+    let categoriaPopular = 'N/A';
+    if (!error && categorias.length > 0) {
+        const conteoCategorias = categorias.reduce((acc, curr) => {
+            acc[curr.categoria] = (acc[curr.categoria] || 0) + 1;
+            return acc;
+        }, {});
+        categoriaPopular = Object.keys(conteoCategorias).reduce((a, b) => conteoCategorias[a] > conteoCategorias[b] ? a : b, 'N/A');
+    }
+
+    // Renderizar el HTML
+    resumenContainer.innerHTML = `
+        <div class="stats" style="margin-bottom: 2rem;">
+            <div class="stat-card">
+                <div class="icon" style="background: linear-gradient(135deg, #28a745 0%, #20c997 100%);">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="number">${((librosPrestados / totalLibros) * 100 || 0).toFixed(1)}%</div>
+                <div class="label">Tasa de Utilización</div>
+            </div>
+            <div class="stat-card">
+                <div class="icon" style="background: linear-gradient(135deg, #17a2b8 0%, #20c997 100%);">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <div class="number" style="font-size: 1.2rem;">${categoriaPopular}</div>
+                <div class="label">Categoría Más Popular</div>
+            </div>
+        </div>
+        
+        <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 10px; font-family: var(--font-secondary);">
+            <h4 style="color: var(--color-azul); margin-bottom: 1rem;">📊 Resumen Detallado</h4>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                <div>
+                    <strong>📚 Gestión de Libros:</strong><br>
+                    • Total de libros: ${totalLibros || 0}<br>
+                    • En préstamo: ${librosPrestados || 0}
+                </div>
+                <div>
+                    <strong>👥 Estudiantes:</strong><br>
+                    • Total registrados: ${totalEstudiantes || 0}
+                </div>
+                <div>
+                    <strong>📋 Préstamos:</strong><br>
+                    • Activos: ${prestamosActivos || 0}<br>
+                    • Devueltos: ${prestamosDevueltos || 0}<br>
+                    • Vencidos: ${prestamosVencidos || 0}
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+   // --- INICIALIZACIÓN ---
+document.addEventListener('DOMContentLoaded', async function() {
+    // Verificar si hay una sesión activa
+    const session = localStorage.getItem('bibliotecaSession');
+    if (session) {
+        const sessionData = JSON.parse(session);
+        // Verificar que la sesión no sea muy antigua (24 horas)
+        if (Date.now() - sessionData.timestamp < 24 * 60 * 60 * 1000) {
+            sessionActive = true;
+            ocultarLogin();
+            configurarFechas();
+            await cargarLibros();
+            await cargarEstudiantes();
+            await cargarPrestamos();
+            await actualizarEstadisticas();
+        } else {
+            localStorage.removeItem('bibliotecaSession');
+            mostrarLogin();
+        }
+    } else {
+        mostrarLogin();
+    }
+    
+    configurarFechas();
+});
+</script>
+</body>
+</html>
+</body>
+</html>
