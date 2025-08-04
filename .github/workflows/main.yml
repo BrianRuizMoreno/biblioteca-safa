@@ -1,0 +1,20 @@
+name: Keep Supabase Active
+
+on:
+  schedule:
+    # Se ejecuta a las 5:00 AM UTC todos los lunes.
+    # Puedes cambiarlo, pero una vez a la semana es suficiente.
+    - cron: '0 5 * * 1'
+
+jobs:
+  ping_supabase:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase table to keep project active
+        # Hacemos una petición simple a la tabla 'libros' para registrar actividad.
+        # Esto es suficiente para que Supabase sepa que el proyecto está en uso.
+        run: >
+          curl -X GET \
+          "${{ secrets.SUPABASE_URL }}/rest/v1/libros?select=id&limit=1" \
+          -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}" \
+          -H "Authorization: Bearer ${{ secrets.SUPABASE_ANON_KEY }}"
